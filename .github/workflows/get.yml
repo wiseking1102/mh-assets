@@ -1,0 +1,13 @@
+name: Get assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fL -o assets.zip https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+          gh release create assets-v1 assets.zip --repo "$GITHUB_REPOSITORY" --title "MakeHuman assets" --notes "CC0"
